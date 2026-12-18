@@ -216,7 +216,7 @@
     const mouthMaterial = new THREE.MeshStandardMaterial({ color: 0x9d5148, roughness: 0.8 });
     const capsule = (radius, length) => new THREE.CapsuleGeometry(radius, length, 5, 12);
 
-    addMesh(THREE, avatar, new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0x073848, transparent: true, opacity: 0.2 }), [0, 0.025, 0], [1.05, 0.055, 0.45]).rotation.x = -Math.PI / 2;
+    addMesh(THREE, scene, new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0x073848, transparent: true, opacity: 0.2 }), [0, 0.025, 0], [1.05, 0.055, 0.45]).rotation.x = -Math.PI / 2;
     addMesh(THREE, avatar, capsule(0.18, 0.7), pants, [-0.22, 0.78, 0], [1, 1, 1]);
     addMesh(THREE, avatar, capsule(0.18, 0.7), pants, [0.22, 0.78, 0], [1, 1, 1]);
     addMesh(THREE, avatar, new THREE.SphereGeometry(0.2, 20, 14), shoeMaterial, [-0.23, 0.16, 0.11], [1, 0.62, 1.55]);
@@ -306,19 +306,19 @@
   options.addEventListener("click", event => {
     const target = event.target.closest("button");
     if (!target) return;
-    if (target.dataset.skin) {
+    if (target.dataset.skin && skinMaterials.length) {
       setColor(skinMaterials, target.dataset.skin);
       options.querySelectorAll("[data-skin]").forEach(button => button.setAttribute("aria-pressed", String(button === target)));
     }
-    if (target.dataset.shirt) {
+    if (target.dataset.shirt && shirtMaterial) {
       shirtMaterial.color.set(target.dataset.shirt);
       options.querySelectorAll("[data-shirt]").forEach(button => button.setAttribute("aria-pressed", String(button === target)));
     }
-    if (target.dataset.pants) {
+    if (target.dataset.pants && pantsMaterial) {
       pantsMaterial.color.set(target.dataset.pants);
       options.querySelectorAll("[data-pants]").forEach(button => button.setAttribute("aria-pressed", String(button === target)));
     }
-    if (target.id === "glasses-toggle") {
+    if (target.id === "glasses-toggle" && glasses) {
       glasses.visible = !glasses.visible;
       target.setAttribute("aria-pressed", String(glasses.visible));
     }
