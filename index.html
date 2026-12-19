@@ -113,8 +113,7 @@
           <button class="tab" type="button" data-category="Animation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 12 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14Z"/></svg>Animation</button>
         </nav>
         <section class="options" id="options" aria-live="polite">
-          <p class="option-title">Hair</p>
-          <p class="option-hint">No hair for now. Add your hairstyle models later.</p>
+          <p class="option-title">Coming Soon</p>
         </section>
       </aside>
     </div>
@@ -222,13 +221,14 @@
 
   function showCategory(category) {
     tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.category === category)));
+    const comingSoon = '<p class="option-title">Coming Soon</p>';
     const views = {
-      Hair: '<p class="option-title">Hair</p><p class="option-hint">Bald for now. Add your hairstyle models later.</p>',
+      Hair: comingSoon,
       Body: `<p class="option-title">Skin</p><p class="option-hint">Choose your avatar's skin color.</p><div class="swatches">${skinColors.map((color, i) => `<button class="swatch" type="button" data-skin="${color}" aria-label="Skin tone ${i + 1}" aria-pressed="${color === savedColor(skinColors, "skin")}" style="background:${color}"></button>`).join("")}</div>`,
       Face: '<p class="option-title">Face</p><p class="option-hint">Face options can be added later.</p>',
-      Outfits: `<p class="option-title">Shirt</p><div class="swatches">${shirtColors.map((color, i) => `<button class="swatch" type="button" data-shirt="${color}" aria-label="Shirt color ${i + 1}" aria-pressed="${color === savedColor(shirtColors, "shirt")}" style="background:${color}"></button>`).join("")}</div><p class="option-title">Pants</p><div class="swatches">${pantsColors.map((color, i) => `<button class="swatch" type="button" data-pants="${color}" aria-label="Pants color ${i + 1}" aria-pressed="${color === savedColor(pantsColors, "pants")}" style="background:${color}"></button>`).join("")}</div>`,
-      Accessories: '<p class="option-title">Accessories</p><p class="option-hint">Try a pair of glasses.</p><button class="option-button" id="glasses-toggle" type="button" aria-pressed="false">Glasses</button>',
-      Animation: '<p class="option-title">Animation</p><p class="option-hint">Preview your avatar movement.</p><button class="option-button" id="dance-toggle" type="button" aria-pressed="false">Dance</button>'
+      Outfits: comingSoon,
+      Accessories: comingSoon,
+      Animation: comingSoon
     };
     options.innerHTML = views[category];
   }
